@@ -49,5 +49,5 @@ I analysed 3,443 trials from [AACT](https://aact.ctti-clinicaltrials.org/), a pu
 
 ## Use of AI
 
-I used Claude to draft the review and the investment memo from my own query results and notes, and to help check and correct this repository in December 2026. The [original prompt](notes/prompts.md) is included.
+I used Claude to draft the review and the investment memo from my own query results and notes, and to help check and correct this repository. The [original prompt](notes/prompts.md) is included.
 
