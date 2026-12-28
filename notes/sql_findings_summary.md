@@ -1,57 +1,56 @@
-# SQL Analysis - Findings Summary
-## NSCLC Clinical Trials Analysis | Data source: AACT (ClinicalTrials.gov)
+# SQL Findings Summary
 
----
+Data source: AACT, a public copy of ClinicalTrials.gov. All results below use the same 3,443 trials.
 
-### Query 1 & 2: Base Dataset + Sponsor Info
-**Question**: What NSCLC trials exist, and who runs them?
+## How trials were chosen
 
-**Method**: Filtered the AACT database to trials linked to NSCLC via the `conditions` table, then joined to `sponsors` to attribute each trial to its lead organization.
+- A trial is included if one of its listed conditions contains "non-small cell lung cancer".
+- A wider search that also accepts the short name "NSCLC" finds 4,460 trials. I used it as a check, not as the main dataset.
+- **Limitation:** the main search misses 1,017 trials that only the wider search finds.
 
-**Result**: Established a working dataset of NSCLC trials with phase, status, enrollment, and sponsor for all downstream analysis.
+## Query 1 and 2: Trial list and lead sponsor
 
----
+- **Question:** Which NSCLC trials exist, and who runs them?
+- **Method:** Filtered trials using the `conditions` table, then joined the `sponsors` table to add the lead sponsor.
+- **Result:** 3,443 trials with phase, status, enrollment and lead sponsor.
 
-### Query 3: Trial Count & Average Enrollment by Phase
-**Question**: Where is NSCLC drug development activity concentrated?
+## Query 3: Trial count and size by phase
 
-**Method**: Grouped trials by phase, calculated count and average enrollment per group.
+- **Question:** Where is development activity concentrated?
+- **Finding:** Phase 2 has the most trials (1,130), followed by Phase 1 (590) and Phase 3 (418).
+- **Trial size is a different picture:** Phase 3 trials enroll about 454 people on average, against about 83 in Phase 2.
+- **Data check:** 518 trials have no recorded phase, and 271 are marked "not applicable". They are left out of the phase conclusions. The trials with no recorded phase average about 1,201 people, so many may be observational studies.
 
-**Finding**: Phase 2 leads on both trial count (1,130 trials) and average enrollment (~83), followed by Phase 1 (590 trials).
+## Query 4: Trials stopped early, by phase
 
-**So what**: Development activity concentrates in Phase 2, where most Phase 1 survivors are tested for efficacy before facing the more selective Phase 3 stage.
+- **Question:** How does the share of terminated trials change by phase?
 
-**Data quality note**: 517 trials had no phase recorded this group shows an unusually high average enrollment (~1,203), suggesting these may be observational rather than interventional studies. Excluded from phase-based conclusions.
+| Phase | All trials | Terminated | Share of all trials | Share of ended trials* |
+|---|---|---|---|---|
+| Early Phase 1 | 32 | 6 | 18.8% | 40.0% |
+| Phase 1 | 590 | 127 | 21.5% | 36.3% |
+| Phase 1/2 | 376 | 63 | 16.8% | 38.2% |
+| Phase 2 | 1,130 | 130 | 11.5% | 24.3% |
+| Phase 2/3 | 58 | 7 | 12.1% | 30.4% |
+| Phase 3 | 418 | 34 | 8.1% | 17.9% |
+| Phase 4 | 50 | 1 | 2.0% | 4.0% |
 
----
+*Ended trials are those marked completed or terminated. This leaves out trials that are still running.
 
-### Query 4: Termination Rate by Phase
-**Question**: How does trial risk change as a drug moves through development?
+- **Finding:** Phase 1 trials are stopped early more often than Phase 3 trials, on both measures.
+- **Overall:** 414 of 3,443 trials (12.0%) were terminated.
+- **Check with the wider search:** the result holds. Phase 1 is 20.4% and Phase 3 is 8.1%.
+- **Be careful with small groups:** the Phase 4 figure is 1 trial out of 50. In the wider search it is 5 out of 75 (6.7%).
 
-**Method**: Built two CTEs (total trials per phase, terminated trials per phase), then joined them to calculate a termination rate.
+**What this does not show:** a trial can finish and still fail to prove that a drug works. The share of trials stopped early is not a drug's chance of approval.
 
-**Finding**: Termination rate declines steadily by phase - 21.5% (Phase 1) → 18.8% (Early Phase 1) → 16.8% (Phase 1/2) → 12.1% (Phase 2/3) → 11.5% (Phase 2) → 8.1% (Phase 3) → 2% (Phase 4).
+## Query 5, 5b and 6: Who runs the trials
 
-**So what**: This is the clearest risk signal in the dataset surviving each phase acts as a filter, so later-phase trials represent lower-risk, more validated drug candidates. This curve directly informs the Probability-of-Success model built in Excel.
+- **Question:** Who runs the most NSCLC trials, and does that change by phase?
+- **Finding:** The National Cancer Institute runs the most Phase 1 trials (26), Phase 1/2 trials (11) and Phase 2 trials (44). Hoffmann-La Roche runs the most Phase 3 trials (34) and Phase 4 trials (7).
+- **Nine sponsors have trials in each of Phases 1, 2, 3 and 4:** Hoffmann-La Roche, AstraZeneca, Eli Lilly, Sun Yat-sen University, Bristol-Myers Squibb, Betta Pharmaceuticals, Pfizer, Genentech and Amgen.
+- **Limitation:** sponsors are counted by the name in the database. Genentech is part of Roche but is counted separately.
 
----
+## SQL used
 
-### Query 5 & 5b: Sponsor Ranking by Phase
-**Question**: Who leads NSCLC development, and does leadership shift across phases?
-
-**Method**: Used a window function (`RANK() OVER PARTITION BY phase`) to rank sponsors by trial count within each phase, then isolated the #1 sponsor per phase using a subquery.
-
-**Finding**: Academic and research institutions dominate early phases the National Cancer Institute leads Phase 1 (26 trials), Phase 1/2 (11 trials), and Phase 2 (44 trials). Industry sponsors take over in later phases Hoffmann-La Roche leads both Phase 3 (34 trials) and Phase 4 (7 trials).
-
-**So what**: NSCLC development follows a clear academic-to-industry handoff publicly/academically funded research drives early discovery, while capital-intensive, large-scale confirmatory trials are run by major pharmaceutical companies. This is a key input for the competitive landscape (Five Forces) section of the final memo.
-
----
-
-## Summary of Key Findings
-1. Development activity concentrates in Phase 2.
-2. Trial risk (termination rate) declines steadily and predictably by phase.
-3. Sponsorship shifts from academic institutions (early phases) to major pharma (late phases).
-
-## SQL Skills Demonstrated
-SELECT, WHERE, subqueries, JOIN, GROUP BY, aggregation (COUNT/AVG), CTEs, window functions (RANK, PARTITION BY).
-
+SELECT, WHERE, subqueries, JOIN, GROUP BY, HAVING, COUNT, AVG, CASE, CTEs and window functions (RANK, PARTITION BY).

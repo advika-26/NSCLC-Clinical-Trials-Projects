@@ -1,0 +1,7 @@
+input,value,type,source_or_reason
+US new lung cancer cases (2026),229410,published figure,"American Cancer Society, Cancer Facts & Figures 2026"
+NSCLC share of lung cancers,0.85,estimate,"Commonly quoted figure. The American Cancer Society page now says about 77%"
+Share of US NSCLC with an EGFR mutation,0.15,estimate,"JNCI review article, 2026"
+Share of eligible patients who are treated,0.70,my assumption,"Not every eligible patient is tested, diagnosed and treated"
+Tagrisso share of treated patients,0.65,my assumption,"Tagrisso is a standard first treatment for this group, but not the only one"
+Tagrisso yearly cost (USD),279420,estimate,"US retail price of $23,285 for 30 days x 12. Not what insurers pay after discounts"

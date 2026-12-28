@@ -1,69 +1,53 @@
-# NSCLC Clinical Trials Analysis
+# Lung Cancer Clinical Trials Analysis
 
-A due-diligence-style investment and risk assessment of the Non-Small Cell Lung Cancer (NSCLC) drug development pipeline, built using SQL, Excel, and Power BI.
+What do public trial records show about how non-small cell lung cancer (NSCLC) drugs move through development, and what can they not tell us?
 
-## Project Overview
+I analysed 3,443 trials from [AACT](https://aact.ctti-clinicaltrials.org/), a public copy of ClinicalTrials.gov, using SQL and Excel.
 
-This project analyzes the competitive and risk landscape of NSCLC clinical trials to answer a core business question:
-**where is development activity concentrated, 
-how does risk change across trial phases, and 
-who are the leading sponsors driving this space?**
+**[Read the trial review (PDF)](Docs/NSCLC_Trial_Review.pdf)** | **[Read the investment memo (PDF)](Docs/NSCLC_Investment_Memo.pdf)** | **[See the SQL](data/nsclc_sql_analysis.sql)** | **[See the findings and limits](notes/sql_findings_summary.md)**
 
-It's modeled after the kind of due-diligence analysis used in life sciences consulting and venture capital combining data extraction, business modeling, visualization, and written analysis into a single investment-memo-style deliverable.
+## Main findings
 
-## Tools & Skills Used
+1. **Phase 2 has the most trials (1,130).** Phase 3 trials are much larger, with about 454 people on average against about 83 in Phase 2.
+2. **Phase 1 trials are stopped early more often than Phase 3 trials:** 21.5% against 8.1%.
+3. **Finishing a trial is not the same as getting approval.** Across the industry, only about 5% of cancer drugs that enter Phase 1 are approved ([BIO, 2011-2020](https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020)). A trial can finish and still not show that a drug works, and this data does not record that.
+4. **The top sponsor changes by phase.** The National Cancer Institute runs the most Phase 1 and Phase 2 trials. Hoffmann-La Roche runs the most Phase 3 and Phase 4 trials.
+5. **Nine sponsors have trials in every main phase,** so covering every phase is not rare among large sponsors.
+6. **A drug for a small patient group can still have a large market.** I estimate about $3.7 billion a year for Tagrisso in the US at retail prices. The [investment memo](Docs/NSCLC_Investment_Memo.pdf) shows how this changes with price, market share and the chance of approval.
 
-- **SQL** (PostgreSQL, via the AACT clinical trials database): SELECT, WHERE, JOIN, GROUP BY, aggregation, subqueries, CTEs, window functions
-- **Excel**: XLOOKUP/VLOOKUP, pivot tables, TAM/SAM/SOM market sizing, Probability-of-Success modeling
-- **Power BI**: multi-page interactive dashboard - pipeline visualization, sponsor activity, risk curve, market sizing funnel, PoS comparison
-- **Business frameworks**: Porter's Five Forces, SWOT analysis
-- **Deliverable**: Full written investment memo (PDF)
+![Number of NSCLC trials by phase](charts/trials_by_phase.png)
 
-## Data Source
+![Share of NSCLC trials stopped early by phase](charts/stopped_early_by_phase.png)
 
-[AACT (Aggregate Analysis of ClinicalTrials.gov)](https://aact.ctti-clinicaltrials.org/)  a free, public PostgreSQL database maintained by the Clinical Trials Transformation Initiative, updated daily from ClinicalTrials.gov.
+## How I checked the data
 
-## Repository Structure
+- **One search rule everywhere.** Every query looks for "non-small cell lung cancer" in the trial's listed conditions.
+- **Tested with a wider search.** Adding the short name "NSCLC" gives 4,460 trials. The main result holds: 20.4% of Phase 1 and 8.1% of Phase 3 trials were terminated.
+- **Missing phases are shown, not hidden.** 518 trials have no recorded phase, and 271 are marked "not applicable". They are left out of phase conclusions.
+- **Small groups are marked.** The Phase 4 figure (2.0%) is 1 trial out of 50, so I do not rely on it.
 
-- [`Docs/`](./Docs)
-  - [`NSCLC_Investment_Memo.pdf`](./Docs/NSCLC_Investment_Memo.pdf) - Full written investment memo
-  - [`NSCLC_Analysis_Exhibits.pdf`](./Docs/NSCLC_Analysis_Exhibits.pdf) - Labeled exhibits: trial volume, termination rates, sponsor breakdown, TAM/SAM/SOM, and PoS model
+## Limits
 
-- [`data/`](./data)
-  - `nsclc_sql_analysis.sql` : All SQL queries, commented
-  - `query1.csv` , `query2.csv` : Base query exports
-  - `query3_phase_summary.csv` : Trial count & enrollment by phase
-  - `query4_termination_rate.csv` : Termination rate by phase
-  - `query5_Rank_sponsors.csv` : Full sponsor ranking by phase
-  - `query5b_Top_sponsor.csv` : Top sponsor per phase
-- [`notes/`](./notes)
-  - [`sql_findings_summary.md`](./notes/sql_findings_summary.md) — Question → method → finding write-up
-  - [`business_frameworks.md`](./notes/business_frameworks.md) — Porter's Five Forces and SWOT analysis
-  - [`prompts`](./notes/prompts) — Prompt used to generate the final investment memo via AI
-- `README.md`
-  
-## Key Findings
+- The records show whether a trial was stopped, but this analysis does not look at why.
+- Many trials are still running, so the final share stopped early will change.
+- Sponsors are counted by the name in the database. Related companies, such as Roche and Genentech, are counted separately.
+- The market estimate for Tagrisso covers the US only and depends on my assumptions. The [investment memo](Docs/NSCLC_Investment_Memo.pdf) shows how much it moves when they change.
 
-1. **Development activity concentrates in Phase 2** - highest trial count and average enrollment of any phase.
-2. **Trial risk declines predictably by phase** - termination rate drops from ~21.5% in Phase 1 to ~2% in Phase 4.
-3. **Sponsorship shifts from academic to industry** - early phases led by institutions like the National Cancer Institute; late-stage trials led by major pharma (AstraZeneca, Hoffmann-La Roche - the only two full-pipeline sponsors).
-4. **Tagrisso (AstraZeneca) market sizing**- ~$54.5B theoretical total market, narrowing to a realistic ~$3.7B obtainable market given competition and treatment rates.
-5. **True oncology approval odds are far lower than simple termination rates suggest** - ~5% industry-reported likelihood of approval from Phase 1, vs. a naive ~72% estimate based on termination rate alone.
+## What is in this repository
 
-See [`notes/sql_findings_summary.md`](./notes/sql_findings_summary.md) and [`Docs/NSCLC_Investment_Memo.pdf`](./Docs/NSCLC_Investment_Memo.pdf) for full detail.
+| Folder | Contents |
+|---|---|
+| [`Docs/`](Docs) | Trial review and investment memo (PDF) |
+| [`data/`](data) | SQL queries, query results, drug prices and market estimate inputs |
+| [`notes/`](notes) | Findings summary, Five Forces and SWOT, and the AI prompt used for the first memo |
+| [`charts/`](charts) | Charts used in this page and in the review |
 
-## AI-Assisted Workflow
+## Tools
 
-The final investment memo was generated using a structured prompt (see [`notes/prompts`](./notes/prompts)) that pulls data directly from this project's SQL and Excel outputs rather than relying on the model's own assumptions.
+- **SQL (PostgreSQL):** joins, CTEs, CASE and window functions
+- **Excel:** market estimate and price table
 
-## Project Status
+## Use of AI
 
-- [x] SQL analysis (AACT database)
-- [x] Excel market sizing & risk modeling
-- [x] Power BI dashboard
-- [x] Business frameworks (Five Forces, SWOT)
-- [x] Final investment memo
+I used Claude to draft the review and the investment memo from my own query results and notes, and to help check and correct this repository in December 2026. The [original prompt](notes/prompts.md) is included.
 
-## About
-
-Built as a portfolio project ahead of an MSc in Biotechnology & Business at UCD, targeting roles in life sciences strategy, consulting, and analytics.

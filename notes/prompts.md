@@ -1,4 +1,6 @@
-# Prompt Used to Generate the Investment Memo
+# Prompt Used to Generate the First Version of the Memo
+
+> **Note:** this is the original prompt, kept for transparency. The first version of the memo had errors, such as wrong trial counts for two phases. It was replaced by the corrected [review](../Docs/NSCLC_Trial_Review.pdf), and file names in the prompt have since changed.
 
 This prompt was used with Claude to generate the final Word document 
 (`NSCLC_Investment_Memo.docx`) from my SQL, Excel, and Power BI outputs. 
