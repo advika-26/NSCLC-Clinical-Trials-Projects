@@ -1,0 +1,11 @@
+drug,sponsor,type,standard_dose,fda_approval_year_nsclc,price_per_30_days_or_cycle_usd,annual_cost_estimate_usd
+Tagrisso,AstraZeneca,Oral daily,80mg,2015,23285,279420
+Keytruda,Merck,Infusion (q3wk),200mg,2015,11795,204015
+Opdivo,Bristol-Myers Squibb,Infusion (q4wk),480mg,2014,15269,198497
+Tecentriq,Roche/Genentech,Infusion (q3wk),1200mg,2016,9035,117455
+Lorbrena,Pfizer,Oral daily,100mg,2018,21915,262980
+Alecensa,Roche/Genentech,Oral daily,600mg 2x/day,2015,19973,239676
+Tarceva,Roche/Genentech,Oral daily,150mg,2005,4553,54636
+Gilotrif,Boehringer Ingelheim,Oral daily,40mg,2013,12420,149040
+Zykadia,Novartis,Oral daily,450mg,2014,11030,132360
+Alunbrig,Takeda,Oral daily,180mg,2017,20826,249912

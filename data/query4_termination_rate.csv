@@ -1,0 +1,10 @@
+phase,total_trials,completed_trials,terminated_trials,terminated_pct_of_all,terminated_pct_of_ended
+PHASE1,590,223,127,21.5,36.3
+EARLY_PHASE1,32,9,6,18.8,40.0
+PHASE1/PHASE2,376,102,63,16.8,38.2
+PHASE2/PHASE3,58,16,7,12.1,30.4
+PHASE2,1130,404,130,11.5,24.3
+NA,271,76,22,8.1,22.4
+PHASE3,418,156,34,8.1,17.9
+,518,200,24,4.6,10.7
+PHASE4,50,24,1,2.0,4.0
