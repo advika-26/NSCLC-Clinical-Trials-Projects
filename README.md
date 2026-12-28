@@ -4,7 +4,7 @@ What do public trial records show about how non-small cell lung cancer (NSCLC) d
 
 I analysed 3,443 trials from [AACT](https://aact.ctti-clinicaltrials.org/), a public copy of ClinicalTrials.gov, using SQL and Excel.
 
-**[Read the full review (PDF)](Docs/NSCLC_Trial_Review.pdf)** | **[See the SQL](data/nsclc_sql_analysis.sql)** | **[See the findings and limits](notes/sql_findings_summary.md)**
+**[Read the trial review (PDF)](Docs/NSCLC_Trial_Review.pdf)** | **[Read the investment memo (PDF)](Docs/NSCLC_Investment_Memo.pdf)** | **[See the SQL](data/nsclc_sql_analysis.sql)** | **[See the findings and limits](notes/sql_findings_summary.md)**
 
 ## Main findings
 
@@ -13,6 +13,7 @@ I analysed 3,443 trials from [AACT](https://aact.ctti-clinicaltrials.org/), a pu
 3. **Finishing a trial is not the same as getting approval.** Across the industry, only about 5% of cancer drugs that enter Phase 1 are approved ([BIO, 2011-2020](https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020)). A trial can finish and still not show that a drug works, and this data does not record that.
 4. **The top sponsor changes by phase.** The National Cancer Institute runs the most Phase 1 and Phase 2 trials. Hoffmann-La Roche runs the most Phase 3 and Phase 4 trials.
 5. **Nine sponsors have trials in every main phase,** so covering every phase is not rare among large sponsors.
+6. **A drug for a small patient group can still have a large market.** I estimate about $3.7 billion a year for Tagrisso in the US at retail prices. The [investment memo](Docs/NSCLC_Investment_Memo.pdf) shows how this changes with price, market share and the chance of approval.
 
 ![Number of NSCLC trials by phase](charts/trials_by_phase.png)
 
@@ -30,13 +31,13 @@ I analysed 3,443 trials from [AACT](https://aact.ctti-clinicaltrials.org/), a pu
 - The records show whether a trial was stopped, but this analysis does not look at why.
 - Many trials are still running, so the final share stopped early will change.
 - Sponsors are counted by the name in the database. Related companies, such as Roche and Genentech, are counted separately.
-- The market estimate for Tagrisso covers the US only and depends on my assumptions. The [review](Docs/NSCLC_Trial_Review.pdf) shows how much it moves when they change.
+- The market estimate for Tagrisso covers the US only and depends on my assumptions. The [investment memo](Docs/NSCLC_Investment_Memo.pdf) shows how much it moves when they change.
 
 ## What is in this repository
 
 | Folder | Contents |
 |---|---|
-| [`Docs/`](Docs) | Full review, as a PDF and an editable Word file |
+| [`Docs/`](Docs) | Trial review and investment memo (PDF) |
 | [`data/`](data) | SQL queries, query results, drug prices and market estimate inputs |
 | [`notes/`](notes) | Findings summary, Five Forces and SWOT, and the AI prompt used for the first memo |
 | [`charts/`](charts) | Charts used in this page and in the review |
@@ -48,5 +49,5 @@ I analysed 3,443 trials from [AACT](https://aact.ctti-clinicaltrials.org/), a pu
 
 ## Use of AI
 
-I used Claude to draft the review from my own query results and notes, and to help check and correct this repository in December 2026. The [original prompt](notes/prompts.md) is included.
+I used Claude to draft the review and the investment memo from my own query results and notes, and to help check and correct this repository in December 2026. The [original prompt](notes/prompts.md) is included.
 
