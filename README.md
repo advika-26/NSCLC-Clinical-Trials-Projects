@@ -50,4 +50,3 @@ I analysed 3,443 trials from [AACT](https://aact.ctti-clinicaltrials.org/), a pu
 
 I used Claude to draft the review from my own query results and notes, and to help check and correct this repository in December 2026. The [original prompt](notes/prompts.md) is included.
 
-**What the December 2026 check corrected:** trial counts for two phases, a query that missed stopped trials with no recorded phase, and an earlier claim that only two companies have trials in every phase. The result tables were recalculated from the saved trial list, not from a new AACT download.
